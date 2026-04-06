@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌊 background movement */
+@keyframes gradientMove {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-80px, -80px) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-gradient {
+  animation: gradientMove 8s ease-in-out infinite;
+}
+
+/* blobs */
+@keyframes float1 {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(60px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes float2 {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-60px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-float1 {
+  animation: float1 10s ease-in-out infinite;
+}
+
+.animate-float2 {
+  animation: float2 12s ease-in-out infinite;
+}
+
+/* shine */
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shine {
+  animation: shine 2.5s linear infinite;
+}
+
+/* pulse */
+@keyframes pulseSlow {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+  100% { opacity: 0.3; }
+}
+
+.animate-pulseSlow {
+  animation: pulseSlow 6s ease-in-out infinite;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: black;
+}
