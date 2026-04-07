@@ -2,61 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 🌊 background movement */
-@keyframes gradientMove {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-80px, -80px) scale(1.1); }
-  100% { transform: translate(0, 0) scale(1); }
+:root {
+  color: #e2e8f0;
+  font-family: "Geist Variable", "Segoe UI", sans-serif;
 }
 
-.animate-gradient {
-  animation: gradientMove 8s ease-in-out infinite;
-}
-
-/* blobs */
-@keyframes float1 {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(60px); }
-  100% { transform: translateY(0); }
-}
-
-@keyframes float2 {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-60px); }
-  100% { transform: translateY(0); }
-}
-
-.animate-float1 {
-  animation: float1 10s ease-in-out infinite;
-}
-
-.animate-float2 {
-  animation: float2 12s ease-in-out infinite;
-}
-
-/* shine */
 @keyframes shine {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .animate-shine {
   animation: shine 2.5s linear infinite;
 }
 
-/* pulse */
-@keyframes pulseSlow {
-  0% { opacity: 0.3; }
-  50% { opacity: 0.6; }
-  100% { opacity: 0.3; }
-}
-
-.animate-pulseSlow {
-  animation: pulseSlow 6s ease-in-out infinite;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: 'Inter', sans-serif;
-  background: black;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(34, 211, 238, 0.08), transparent 24%),
+    linear-gradient(180deg, #020617 0%, #02040b 100%);
+  color: #e2e8f0;
+  font-family: "Geist Variable", "Segoe UI", sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+  color: #f8fafc;
+}
+
+.story-noise {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.015)),
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.025) 0, transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.02) 0, transparent 25%);
+  background-size: 100% 100%, 120% 120%, 100% 100%;
+  mix-blend-mode: screen;
 }

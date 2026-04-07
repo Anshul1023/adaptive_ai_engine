@@ -1,174 +1,280 @@
-<div align="center">
+# Adaptive AI Engine
 
-# 🚀 Adaptive AI Content Engine  
-### 🧠 Dynamic Temperature + Prompt-Controlled Local LLM System  
+Adaptive AI Engine is a full-stack AI storytelling application that combines a React frontend, a FastAPI backend, a local Ollama text-generation pipeline, and multilingual narration playback. The project is designed as a portfolio-grade implementation of prompt-controlled LLM generation with a polished user interface and production-style separation between UI, orchestration, and AI services.
 
-<img src="https://img.shields.io/badge/AI-LLM-blue?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Frontend-React.js-61DAFB?style=for-the-badge&logo=react" />
-<img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi" />
-<img src="https://img.shields.io/badge/LLM-Ollama-black?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Animations-FramerMotion-purple?style=for-the-badge" />
+## Overview
 
-💡 A production-inspired AI system showcasing LLM control, prompt engineering, and full-stack integration
+This project demonstrates how to build an AI product around two distinct capabilities:
 
-</div>
+- controlled text generation through a local large language model
+- multilingual narration playback through a backend speech layer
 
----
+Users can enter a prompt, choose a target story language, adjust generation style through temperature modes, generate story content, and request narration in another supported language.
 
-## 🧠 Project Overview
+## Core Capabilities
 
-Adaptive AI Content Engine is a production-level AI application that demonstrates how modern LLM systems can be controlled, structured, and optimized for different use cases.
+- Local LLM generation through Ollama
+- FastAPI orchestration for text generation, translation-style narration preparation, and speech synthesis
+- React and Vite frontend with animated presentation and cinematic reading view
+- Prompt-driven language control for story generation
+- Multilingual narration pipeline for Hindi, Japanese, Arabic, Spanish, French, and English
+- Story-focused UI with ambient playback support
 
-Unlike basic chatbot apps, this system focuses on:
-- Controlled AI behavior  
-- Structured prompt engineering  
-- Context-aware responses  
-- Local LLM execution (no API cost)  
+## Tech Stack
 
----
+### Frontend
 
-## 🎯 Project Goals
+- React 19
+- Vite
+- Tailwind CSS
+- Framer Motion
+- OGL / animated ribbon background
+- Axios
 
-- Build a strong resume-level AI project  
-- Demonstrate LLM control (temperature, prompts, context)  
-- Integrate frontend + backend + local LLM  
-- Follow production-level architecture  
-- Showcase full-stack + AI engineering  
+### Backend
 
----
+- Python 3.12
+- FastAPI
+- Uvicorn
+- Requests
+- `edge-tts` for multilingual narration audio
 
-## ⚙️ Features
+### AI Layer
 
-- 🔥 Dynamic Temperature Modes  
-  - Strict → factual  
-  - Balanced → natural  
-  - Creative → storytelling  
+- Ollama
+- `llama3` as the local text-generation model
 
-- 🧠 Prompt Engineering Layer  
-- 💬 Context Awareness  
-- 🧪 Multi-use (Story, Resume, Q&A)  
-- 🖥️ Local LLM via Ollama  
+## Architecture
 
----
+The application uses a split architecture:
 
-## 🏗️ Tech Stack
+1. The frontend collects prompt input, generation mode, story language, and narration language.
+2. The backend constructs a task-specific prompt and forwards it to Ollama.
+3. Ollama returns story text in the requested language.
+4. If narration language differs from story language, the backend first prepares narration text in the requested speech language.
+5. The backend generates narration audio and returns it to the frontend.
+6. The frontend plays the resulting audio and renders the story in an immersive reading layout.
 
-Frontend: React.js, Tailwind CSS, Framer Motion, WebGL  
-Backend: FastAPI (Python)  
-AI: Ollama (Llama3 / Mistral / Qwen)  
-Database: PostgreSQL / SQLite (optional)  
+## Repository Structure
 
----
-
-## 📁 Project Structure
-
-adaptive-ai-engine/
-│
+```text
+adaptive_ai_engine/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py
 │   │   ├── routes/
-│   │   ├── services/
-│   │   └── utils/
+│   │   │   └── generate.py
+│   │   └── services/
+│   │       ├── edge_tts_service.py
+│   │       ├── ollama_service.py
+│   │       ├── prompt_builder.py
+│   │       └── temperature.py
 │   └── requirements.txt
-│
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
+│   │   ├── hooks/
 │   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── styles/
-│   └── package.json
-│
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
 └── README.md
+```
 
----
+## Prerequisites
 
-## ⚡ Installation & Setup
+Before running the project, make sure the following are installed:
 
-### 1. Clone Repository
+- Python 3.12
+- Node.js 18 or newer
+- npm
+- Ollama
 
-git clone https://github.com/your-username/adaptive-ai-engine.git  
-cd adaptive-ai-engine  
+## Installation
 
----
+### 1. Clone the repository
 
-### 2. Backend Setup
+```powershell
+git clone https://github.com/your-username/adaptive_ai_engine.git
+cd adaptive_ai_engine
+```
 
-cd backend  
-pip install -r requirements.txt  
-uvicorn app.main:app --reload --port 8001  
+### 2. Install backend dependencies
 
----
+```powershell
+cd backend
+python -m pip install -r requirements.txt
+cd ..
+```
 
-### 3. Setup Ollama (Local LLM)
+### 3. Install frontend dependencies
 
-ollama pull llama3  
-ollama run llama3  
+```powershell
+cd frontend
+npm install
+cd ..
+```
 
-Runs on: http://localhost:11434  
+### 4. Install and prepare the Ollama model
 
----
+```powershell
+ollama pull llama3
+```
 
-### 4. Frontend Setup
+If Ollama is not already running in the background, start it:
 
-cd frontend  
-npm install  
-npm run dev  
+```powershell
+ollama serve
+```
 
-Runs on: http://localhost:5173  
+Ollama should be available at:
 
----
+```text
+http://localhost:11434
+```
 
-## 🔄 How It Works
+## Running the Project
 
-User Input → FastAPI → Prompt Engineering → Ollama → Response → UI  
+### Start the backend
 
----
+From the `backend` folder:
 
-## ✨ UI Highlights
+```powershell
+uvicorn app.main:app --reload --port 8001
+```
 
-- Animated 3D background (WebGL ribbons)  
-- Cursor-based interaction  
-- Dynamic temperature control  
-- Smooth animations  
-- Cinematic text rendering  
+Backend base URL:
 
----
+```text
+http://localhost:8001
+```
 
-## 🚀 Future Improvements
+### Start the frontend
 
-- Token tracking  
-- Chat history database  
-- Authentication  
-- Streaming responses  
-- Docker deployment  
+From the `frontend` folder:
 
----
+```powershell
+npm run dev
+```
 
-## 📌 Why This Project Stands Out
+Frontend URL:
 
-- Real LLM control (not basic chatbot)  
-- Prompt engineering  
-- Full-stack + AI integration  
-- Production mindset  
-- Strong portfolio impact  
+```text
+http://localhost:5173
+```
 
----
+## Required Commands
 
-## 👨‍💻 Author
+### Backend
 
-Anshul Rawat  
-Full Stack & AI Developer  
+Install dependencies:
 
----
+```powershell
+python -m pip install -r requirements.txt
+```
 
-## ⭐ Support
+Run development server:
 
-Star ⭐ the repo  
-Share 🔁  
-Contribute 💡  
+```powershell
+uvicorn app.main:app --reload --port 8001
+```
 
----
+Quick Python validation:
 
-✨ Built with passion for AI & Engineering ✨
+```powershell
+python -m compileall app
+```
+
+### Frontend
+
+Install dependencies:
+
+```powershell
+npm install
+```
+
+Run development server:
+
+```powershell
+npm run dev
+```
+
+Lint the frontend:
+
+```powershell
+npm run lint
+```
+
+## How the AI Workflow Works
+
+### Story generation
+
+- The frontend sends prompt data to `POST /generate`
+- The backend maps generation mode to a temperature value
+- The backend builds a task-specific prompt for the requested language
+- Ollama generates the final response using `llama3`
+
+### Narration generation
+
+- The frontend sends narration requests to `POST /generate/narrate`
+- If necessary, the backend first prepares narration text in the requested narration language
+- The speech service generates audio for the selected language
+- The frontend plays the audio and optionally overlays ambient background sound
+
+## Supported Narration Languages
+
+The current narration layer is configured for:
+
+- English
+- Hindi
+- Spanish
+- French
+- Japanese
+- Arabic
+
+## Notes for First Run
+
+- Ollama must be running before the backend can generate story text.
+- The first narration request may take slightly longer than later requests depending on network conditions and runtime initialization.
+- If a narration request fails, verify that the backend is running and that outbound network access is available for the narration service.
+
+## Troubleshooting
+
+### Backend starts but story generation fails
+
+Check that Ollama is running and that `llama3` is installed:
+
+```powershell
+ollama list
+```
+
+### Frontend loads but narration does not play
+
+Check that:
+
+- the backend is running on port `8001`
+- the frontend is running on port `5173`
+- the browser allows audio playback after user interaction
+
+### Reinstall backend dependencies
+
+If you need to refresh the Python environment:
+
+```powershell
+cd backend
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+## Why This Project Matters
+
+This project is more than a basic chatbot demo. It showcases:
+
+- prompt engineering
+- local-model orchestration
+- frontend and backend AI integration
+- multilingual narration workflow
+- product-oriented UX decisions around AI interaction
+
+It is built to communicate practical AI engineering ability, not only model usage.
