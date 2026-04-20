@@ -277,4 +277,4 @@ This project is more than a basic chatbot demo. It showcases:
 - multilingual narration workflow
 - product-oriented UX decisions around AI interaction
 
-It is built to communicate practical AI engineering ability, not only model usage.
+It is built to communicate practical AI engineering ability,not only model usage.
